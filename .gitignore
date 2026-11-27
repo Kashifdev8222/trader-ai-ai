@@ -1,6 +1,9 @@
 # Logs
 logs
 *.log
+
+# PHP lead backend — config.php holds secrets, never commit it
+php-backend/config.php
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
