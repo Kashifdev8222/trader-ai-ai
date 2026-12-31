@@ -35,6 +35,9 @@ export default function TradingChart() {
           container_id: id, symbol, interval: '60', theme: 'dark',
           style: '1', locale: 'en', toolbar_bg: '#131620',
           enable_publishing: false, hide_side_toolbar: true,
+          // The widget's top toolbar is ~400px wide internally and pushes
+          // the chart canvas off to the left on phones — hide it there.
+          hide_top_toolbar: window.innerWidth < 768,
           allow_symbol_change: false, studies: ['MASimple@tv-basicstudies'],
           // autosize follows the container width on rotation/resize so the
           // chart never renders wider than its card on small screens

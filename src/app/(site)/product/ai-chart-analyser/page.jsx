@@ -267,7 +267,7 @@ function LiveChartTab() {
         </div>
 
         {/* Symbol cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+        <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
           {symbols.map(p => {
             const isUp = (p.ch || '').startsWith('+');
             return (

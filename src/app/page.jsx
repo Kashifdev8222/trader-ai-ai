@@ -208,7 +208,7 @@ export default function HomePage() {
         <p className="text-[var(--text-secondary)] text-[15px] leading-relaxed text-center mb-10 max-w-3xl mx-auto">{ABOUT_CONTENT.description}</p>
         <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border)] p-6 lg:p-8 mb-10">
           <h3 className="text-lg font-semibold text-[var(--text)] mb-6">{ABOUT_CONTENT.inflation_headline}</h3>
-          <div className="grid grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             {[{v:'−20%',l:'Real value lost',c:'text-[var(--red)]',bg:'bg-[var(--red)]/5'},{v:'+400%',l:'Nasdaq 100 growth',c:'text-[var(--accent)]',bg:'bg-[var(--accent-light)]'},{v:'<1%',l:'Bank interest/year',c:'text-[var(--amber)]',bg:'bg-[var(--amber)]/5'}].map((s,i)=>(
               <div key={i} className={`text-center p-4 rounded-lg ${s.bg} border border-[var(--border)]`}>
                 <div className={`text-2xl lg:text-3xl font-semibold ${s.c} tracking-tight`}>{s.v}</div>

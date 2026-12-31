@@ -66,10 +66,16 @@ function useTV(containerId, symbol, interval) {
     const load = () => {
       if (window.TradingView) {
         try {
+          // The widget's own toolbars are ~400px wide internally and push
+          // the chart canvas off to the left on phones — hide them there
+          // (this page already has its own market/interval/search toolbar).
+          const mobile = window.innerWidth < 768;
           new window.TradingView.widget({
             container_id: containerId, symbol, interval, theme: 'dark',
             style: '1', locale: 'en', toolbar_bg: '#131620',
-            enable_publishing: false, hide_side_toolbar: false,
+            enable_publishing: false,
+            hide_side_toolbar: mobile,
+            hide_top_toolbar: mobile,
             allow_symbol_change: true,
             studies: ['MASimple@tv-basicstudies', 'RSI@tv-basicstudies', 'MACD@tv-basicstudies'],
             // autosize follows the container width on small screens
