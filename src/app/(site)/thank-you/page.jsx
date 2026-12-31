@@ -22,7 +22,7 @@ export default function ThankYouPage() {
           </div>
           <p className="text-[var(--text-secondary)] text-lg mb-2">Your registration has been submitted successfully.</p>
           <p className="text-[var(--text-secondary)] text-sm mb-8">Our team will contact you shortly to get you started.</p>
-          <Link href="/" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-semibold shadow-lg shadow-[#10b981]/20 hover:shadow-xl hover:shadow-[#10b981]/40 transition-all">Back to Home <HiArrowRight className="w-4 h-4" /></Link>
+          <Link href="/" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white font-semibold shadow-lg shadow-[#10b981]/20 hover:shadow-xl hover:shadow-[#10b981]/40 transition-all">Back to Home <HiArrowRight className="w-4 h-4" /></Link>
         </div>
       </div>
     </div>

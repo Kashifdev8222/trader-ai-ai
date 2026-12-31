@@ -65,7 +65,7 @@ export default function BlogPage() {
             </p>
             <a
               href="/#reg-form"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-all shadow-md shadow-[var(--accent)]/25"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-white font-semibold text-sm transition-all shadow-md shadow-[var(--accent)]/25"
             >
               Create Free Account <HiArrowRight className="w-4 h-4" />
             </a>

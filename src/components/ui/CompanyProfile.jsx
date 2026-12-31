@@ -35,7 +35,7 @@ export default function CompanyProfile() {
         const p = profiles[s];
         return (
           <div key={s} className="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border)] text-center hover:border-[var(--border-strong)] transition-all">
-            {p?.logo ? <img src={p.logo} alt={p.n} className="w-8 h-8 mx-auto mb-2 rounded-full" /> : <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[var(--accent)]/10 flex items-center justify-center text-xs font-bold text-[var(--accent)]">{s}</div>}
+            {p?.logo ? <img src={p.logo} alt={p.n} className="w-8 h-8 mx-auto mb-2 rounded-full" /> : <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[var(--accent-btn)]/10 flex items-center justify-center text-xs font-bold text-[var(--accent)]">{s}</div>}
             <div className="text-xs font-semibold text-[var(--text)] truncate">{p?.n||s}</div>
             <div className="text-[10px] text-[var(--text-muted)] mt-0.5">{p?.industry||'---'}</div>
             {p?.mktCap && <div className="text-[10px] text-green-400 mt-0.5">${(p.mktCap/1000).toFixed(1)}T</div>}

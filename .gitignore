@@ -36,3 +36,8 @@ out/
 
 # Diagnostic screenshots
 scripts/shots/
+
+# Legacy large images (replaced by compressed versions)
+public/TRADER AI THUMBNAIL 3.webp
+public/Trade AI.webp
+assets/

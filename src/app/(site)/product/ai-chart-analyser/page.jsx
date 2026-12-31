@@ -151,7 +151,7 @@ function UploadTab() {
               </div>
               <p className="text-[16px] font-semibold text-[var(--text)] mb-1">Drop chart image here</p>
               <p className="text-[13px] text-[var(--text-muted)] mb-5">PNG, JPG, WebP up to 10MB</p>
-              <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[13px] font-semibold transition-all shadow-sm shadow-[var(--accent)]/25">
+              <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-white text-[13px] font-semibold transition-all shadow-sm shadow-[var(--accent)]/25">
                 <HiPhotograph className="w-4 h-4"/> Browse Files
               </span>
             </div>
@@ -185,7 +185,7 @@ function UploadTab() {
             {[{ v: 'spot', l: 'Spot' }, { v: 'leverage', l: 'Leverage / Futures' }].map(o => (
               <button key={o.v} type="button" onClick={() => setMode(o.v)}
                 className={`py-2.5 text-[13px] font-semibold rounded-lg transition-all ${
-                  mode === o.v ? 'bg-[var(--accent)] text-white shadow-sm' : 'bg-[var(--bg)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)]'
+                  mode === o.v ? 'bg-[var(--accent-btn)] text-white shadow-sm' : 'bg-[var(--bg)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)]'
                 }`}>
                 {o.v === 'leverage' && <HiSparkles className="w-3.5 h-3.5 inline mr-1"/>}{o.l}
               </button>
@@ -207,7 +207,7 @@ function UploadTab() {
 
         {/* CTA */}
         <a href="/#reg-form"
-          className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm transition-all shadow-md shadow-[var(--accent)]/25 hover:shadow-lg hover:shadow-[var(--accent)]/40">
+          className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-white font-bold text-sm transition-all shadow-md shadow-[var(--accent)]/25 hover:shadow-lg hover:shadow-[var(--accent)]/40">
           <HiChip className="w-4 h-4"/> Analyze Chart <HiArrowRight className="w-4 h-4"/>
         </a>
       </div>
@@ -252,7 +252,7 @@ function LiveChartTab() {
           {Object.keys(CHART_DATA).map(k => (
             <button key={k} onClick={() => { setMkt(k); setSym(CHART_DATA[k][0].s); }}
               className={`px-5 py-2.5 text-[13px] font-semibold rounded-lg transition-all ${
-                mkt === k ? 'bg-[var(--accent)] text-white shadow-sm shadow-[var(--accent)]/25' : 'text-[var(--text-secondary)] hover:text-[var(--text)] bg-[var(--bg)] border border-[var(--border)]'
+                mkt === k ? 'bg-[var(--accent-btn)] text-white shadow-sm shadow-[var(--accent)]/25' : 'text-[var(--text-secondary)] hover:text-[var(--text)] bg-[var(--bg)] border border-[var(--border)]'
               }`}>{k}</button>
           ))}
         </div>
@@ -311,7 +311,7 @@ function LiveChartTab() {
             {[{ v: 'spot', l: 'Spot' }, { v: 'leverage', l: 'Leverage / Futures' }].map(o => (
               <button key={o.v} type="button" onClick={() => setMode(o.v)}
                 className={`py-2.5 text-[13px] font-semibold rounded-lg transition-all ${
-                  mode === o.v ? 'bg-[var(--accent)] text-white shadow-sm' : 'bg-[var(--bg)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)]'
+                  mode === o.v ? 'bg-[var(--accent-btn)] text-white shadow-sm' : 'bg-[var(--bg)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)]'
                 }`}>
                 {o.v === 'leverage' && <HiSparkles className="w-3.5 h-3.5 inline mr-1"/>}{o.l}
               </button>
@@ -331,7 +331,7 @@ function LiveChartTab() {
         </div>
 
         <a href="/#reg-form"
-          className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm transition-all shadow-md shadow-[var(--accent)]/25 hover:shadow-lg hover:shadow-[var(--accent)]/40">
+          className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-white font-bold text-sm transition-all shadow-md shadow-[var(--accent)]/25 hover:shadow-lg hover:shadow-[var(--accent)]/40">
           <HiCamera className="w-4 h-4"/> Capture & Analyze <HiArrowRight className="w-4 h-4"/>
         </a>
       </div>
@@ -378,7 +378,7 @@ export default function AiChartAnalyserPage() {
             ].map(t => (
               <button key={t.k} onClick={() => setTab(t.k)}
                 className={`flex items-center gap-2 px-6 py-2.5 text-[13px] font-semibold rounded-lg transition-all ${
-                  tab === t.k ? 'bg-[var(--accent)] text-white shadow-sm shadow-[var(--accent)]/25' : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
+                  tab === t.k ? 'bg-[var(--accent-btn)] text-white shadow-sm shadow-[var(--accent)]/25' : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
                 }`}>
                 <t.icon className="w-4 h-4"/>{t.l}
               </button>
@@ -423,7 +423,7 @@ export default function AiChartAnalyserPage() {
         {/* ── PRO TIP CTA ── */}
         <div className="mt-8">
           <div className="rounded-xl bg-[var(--accent-light)] border border-[var(--accent)]/20 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className="w-10 h-10 rounded-lg bg-[var(--accent)] flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-[var(--accent-btn)] flex items-center justify-center flex-shrink-0">
               <HiSparkles className="w-5 h-5 text-white"/>
             </div>
             <div className="flex-1">
@@ -433,7 +433,7 @@ export default function AiChartAnalyserPage() {
               </p>
             </div>
             <a href="/#reg-form"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[13px] font-semibold transition-all shadow-sm shadow-[var(--accent)]/25 whitespace-nowrap flex-shrink-0">
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-white text-[13px] font-semibold transition-all shadow-sm shadow-[var(--accent)]/25 whitespace-nowrap flex-shrink-0">
               Create Free Account <HiArrowRight className="w-4 h-4"/>
             </a>
           </div>

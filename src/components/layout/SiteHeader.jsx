@@ -60,7 +60,7 @@ export default function SiteHeader() {
           ))}
           <button onClick={toggle} className="ml-2 w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/30 transition-colors">{dark?<HiSun className="w-4 h-4"/>:<HiMoon className="w-4 h-4"/>}</button>
         </nav>
-        <a href="/#reg-form" className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-semibold rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white transition-all">Start Trading</a>
+        <a href="/#reg-form" className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-semibold rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-white transition-all">Start Trading</a>
         <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text)]" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
           {menuOpen ? <HiX className="w-6 h-6" /> : <HiMenu className="w-6 h-6" />}
         </button>

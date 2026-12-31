@@ -153,7 +153,7 @@ export default function RegistrationForm({
 
   return (
     <div>
-      {title && <h3 className="text-lg font-semibold text-[var(--text)] text-center mb-1">{title}</h3>}
+      {title && <h2 className="text-lg font-semibold text-[var(--text)] text-center mb-1">{title}</h2>}
       {subtitle && <p className="text-[13px] text-[var(--text-secondary)] text-center mb-5">{subtitle}</p>}
       <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3.5">
         {/* Honeypot - hidden from real users, bots fill it and get dropped */}
@@ -240,8 +240,8 @@ export default function RegistrationForm({
             className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 accent-[var(--accent)] cursor-pointer"
           />
           <span>
-            I have read and agree to the <a href="/privacy-policy" className="text-[var(--accent)] hover:underline">Privacy Policy</a> and{' '}
-            <a href="/terms-conditions" className="text-[var(--accent)] hover:underline">Terms &amp; Conditions</a>.
+            I have read and agree to the <a href="/privacy-policy" className="text-[var(--accent)] underline underline-offset-2">Privacy Policy</a> and{' '}
+            <a href="/terms-conditions" className="text-[var(--accent)] underline underline-offset-2">Terms &amp; Conditions</a>.
           </span>
         </label>
 
@@ -254,7 +254,7 @@ export default function RegistrationForm({
         <button
           type="submit"
           disabled={status === STATUS.loading}
-          className="w-full py-3 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 mt-1 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3 rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 mt-1 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {status === STATUS.loading ? 'Processing...' : <>{submitLabel}<HiArrowRight className="w-4 h-4" /></>}
         </button>

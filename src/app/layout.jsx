@@ -1,8 +1,18 @@
 import Script from 'next/script'
+import { Inter } from 'next/font/google'
 import './globals.css'
 
+// Self-hosted via next/font: the font CSS is inlined at build time and
+// the woff2 is served from our own domain — removes the ~750ms
+// render-blocking request to fonts.googleapis.com.
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+})
+
 export const metadata = {
-  metadataBase: new URL('https://theaitrader.ai/'),
+  metadataBase: new URL('https://theai-trader.com/'),
   title: 'The AI Trader ™ | Official & Updated Website【2026】',
   description:
     'The AI Trader — AI-powered trading platform. Real-time market analysis, automated strategies, risk management. Trade stocks, crypto, forex, and commodities smarter.',
@@ -44,7 +54,7 @@ export const headers = () => ({ 'Cache-Control': 'no-store' })
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body data-build="v1.10-api-images">
+      <body className={inter.variable} data-build="v1.11-perf">
         {/* Default to dark theme before hydration (matches the site's dark-first design) */}
         <Script id="dark-init" strategy="beforeInteractive">
           {`document.documentElement.classList.add('dark');`}
@@ -52,8 +62,8 @@ export default function RootLayout({ children }) {
 
         {/* Tiny build badge — lets support confirm exactly which build a
             visitor's device is actually running. Bottom-left, unobtrusive. */}
-        <div className="fixed bottom-1 left-1 z-[60] text-[9px] leading-none opacity-50 text-[var(--text-muted)] pointer-events-none select-none">
-          b:v1.10
+        <div className="fixed bottom-1 left-1 z-[60] text-[9px] leading-none text-[var(--text-muted)] pointer-events-none select-none">
+          b:v1.11
         </div>
 
         {children}

@@ -29,8 +29,8 @@ export default function LiveTicker() {
             <span className="text-xs font-semibold text-[var(--text)]">Live Market</span>
                       </div>
           <div className="flex gap-1">
-            <button onClick={()=>setActive('stocks')} className={`px-3 py-1.5 text-[11px] font-semibold rounded-lg ${active==='stocks'?'bg-[var(--accent)] text-white':'bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border)]'}`}>Stocks</button>
-            <button onClick={()=>setActive('crypto')} className={`px-3 py-1.5 text-[11px] font-semibold rounded-lg ${active==='crypto'?'bg-[var(--accent)] text-white':'bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border)]'}`}>Crypto</button>
+            <button onClick={()=>setActive('stocks')} className={`px-3 py-1.5 text-[11px] font-semibold rounded-lg ${active==='stocks'?'bg-[var(--accent-btn)] text-white':'bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border)]'}`}>Stocks</button>
+            <button onClick={()=>setActive('crypto')} className={`px-3 py-1.5 text-[11px] font-semibold rounded-lg ${active==='crypto'?'bg-[var(--accent-btn)] text-white':'bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border)]'}`}>Crypto</button>
           </div>
         </div>
         <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">

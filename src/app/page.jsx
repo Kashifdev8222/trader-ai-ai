@@ -65,7 +65,7 @@ function Btn({ children, variant = 'primary', size = 'md', className = '', ...p 
   const base = 'cursor-pointer inline-flex items-center justify-center gap-1.5 font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed';
   const sz = { sm: 'px-3.5 py-1.5 text-[13px] rounded-lg', md: 'px-4 py-2 text-[13px] rounded-lg', lg: 'px-5 py-2.5 text-sm rounded-xl', xl: 'px-7 py-3 text-[15px] rounded-xl' };
   if (variant === 'secondary') return <button className={`${base} bg-transparent hover:bg-[var(--bg-overlay)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--border-strong)] ${sz[size]} ${className}`} {...p}>{children}</button>;
-  return <button className={`${base} bg-[#10b981] hover:bg-[#059669] text-white shadow-md shadow-[#10b981]/25 hover:shadow-lg hover:shadow-[#10b981]/35 ${sz[size]} ${className}`} {...p}>{children}</button>;
+  return <button className={`${base} bg-[#047857] hover:bg-[#065f46] text-white shadow-md shadow-[#10b981]/25 hover:shadow-lg hover:shadow-[#10b981]/35 ${sz[size]} ${className}`} {...p}>{children}</button>;
 }
 function Card({ children, className = '', delay = 0, glow: _glow = false }) {
   return (
@@ -136,8 +136,8 @@ export default function HomePage() {
 
       {/* ====== HERO ====== */}
       <section id="reg-form" className="relative mt-16 py-16 lg:py-20 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--accent)]/[0.03] rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[var(--accent)]/[0.02] rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--accent-btn)]/[0.03] rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[var(--accent-btn)]/[0.02] rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-10 items-center">
           {/* LEFT — Headline */}
@@ -222,7 +222,7 @@ export default function HomePage() {
           {[{n:'Stocks',d:'NYSE, NASDAQ, LSE',Icon:HiTrendingUp},{n:'Crypto',d:'BTC, ETH & altcoins',Icon:HiCurrencyDollar},{n:'Forex',d:'60+ currency pairs',Icon:HiGlobeAlt},{n:'Commodities',d:'Gold, Oil, Gas',Icon:HiSparkles}].map((item,i)=>(
             <div key={i} className="p-4 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-center">
               <item.Icon className="w-5 h-5 text-[var(--accent)] mx-auto mb-2" />
-              <h4 className="text-[13px] font-semibold text-[var(--text)]">{item.n}</h4>
+              <h3 className="text-[13px] font-semibold text-[var(--text)]">{item.n}</h3>
               <p className="text-[13px] text-[var(--text-muted)]">{item.d}</p>
             </div>
           ))}
@@ -279,7 +279,7 @@ export default function HomePage() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
           {HOW_IT_WORKS.steps.map((s,i)=>(
             <Card key={i} className="p-4 text-center">
-              <div className="w-9 h-9 rounded-lg bg-[var(--accent)] text-white flex items-center justify-center text-sm font-semibold mx-auto mb-3">{s.step}</div>
+              <div className="w-9 h-9 rounded-lg bg-[var(--accent-btn)] text-white flex items-center justify-center text-sm font-semibold mx-auto mb-3">{s.step}</div>
               <h3 className="text-sm font-semibold text-[var(--text)] mb-1.5">{s.title}</h3>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{s.description}</p>
             </Card>
@@ -308,7 +308,7 @@ export default function HomePage() {
                     <b.icon className="w-4 h-4 text-[var(--accent)]" />
                   </div>
                   <div>
-                    <h4 className="text-[13px] font-semibold text-[var(--text)]">{b.t}</h4>
+                    <h3 className="text-[13px] font-semibold text-[var(--text)]">{b.t}</h3>
                     <p className="text-[13px] text-[var(--text-secondary)]">{b.d}</p>
                   </div>
                 </div>
@@ -325,7 +325,7 @@ export default function HomePage() {
                     {i===0?<HiTrendingUp className="w-4 h-4 text-[var(--accent)]" />:i===1?<HiChartBar className="w-4 h-4 text-[var(--accent)]" />:i===2?<HiCurrencyDollar className="w-4 h-4 text-[var(--accent)]" />:i===3?<HiGlobeAlt className="w-4 h-4 text-[var(--accent)]" />:<HiSparkles className="w-4 h-4 text-[var(--accent)]" />}
                   </div>
                   <div>
-                    <h4 className="text-[13px] font-semibold text-[var(--text)]">{m.name}</h4>
+                    <h3 className="text-[13px] font-semibold text-[var(--text)]">{m.name}</h3>
                     <p className="text-[13px] text-[var(--text-secondary)]">{m.description}</p>
                   </div>
                 </div>
@@ -357,7 +357,7 @@ export default function HomePage() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div className="flex justify-center order-2 lg:order-1">
             <div className="p-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">
-              <img src="/Trade AI.webp" alt="The AI Trader App" loading="lazy" className="w-full h-auto rounded-lg" />
+              <img src="/trader-ai-app.webp" alt="The AI Trader App" loading="lazy" className="w-full h-auto rounded-lg" />
             </div>
           </div>
           <div className="order-1 lg:order-2">
@@ -439,7 +439,7 @@ export default function HomePage() {
           <p className="text-[var(--text-secondary)] text-[14px] max-w-md mx-auto mb-8">Join 100,000+ traders across 50+ countries using AI to level up their trading.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
             <a href="#reg-form"><Btn size="xl">Create Free Account <HiArrowRight className="w-3.5 h-3.5"/></Btn></a>
-            <Link href="/about-us"><Btn variant="secondary" size="xl">Learn More</Btn></Link>
+            <Link href="/about-us"><Btn variant="secondary" size="xl">Learn More About The AI Trader</Btn></Link>
           </div>
           <p className="text-[13px] text-[var(--text-muted)]">Free to start. $250 minimum deposit. No hidden fees.</p>
         </div>
@@ -529,8 +529,8 @@ function BackToTop() {
     return () => window.removeEventListener('scroll', h);
   }, []);
   return (
-    <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className={`fixed bottom-24 right-6 z-40 w-10 h-10 rounded-lg bg-[var(--accent)] text-white flex items-center justify-center shadow-lg shadow-[var(--accent)]/25 hover:shadow-xl hover:shadow-[var(--accent)]/40 transition-all duration-300 ${show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
+    <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top"
+      className={`fixed bottom-24 right-6 z-40 w-10 h-10 rounded-lg bg-[var(--accent-btn)] text-white flex items-center justify-center shadow-lg shadow-[var(--accent)]/25 hover:shadow-xl hover:shadow-[var(--accent)]/40 transition-all duration-300 ${show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
       </svg>
@@ -544,7 +544,7 @@ function YouTubeEmbed() {
     <iframe src="https://www.youtube.com/embed/u3T7fLT4qGQ?autoplay=1" title="The AI Trader" className="w-full h-full" allowFullScreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"/>
   ) : (
     <button onClick={()=>setLoad(true)} className="w-full h-full relative bg-black flex items-center justify-center group cursor-pointer overflow-hidden">
-      <img src="/TRADER AI THUMBNAIL 3.webp" alt="The AI Trader - Watch Video" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+      <img src="/trader-ai-thumbnail.webp" alt="The AI Trader - Watch Video" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
       <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors flex items-center justify-center">
         <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-[#10b981] flex items-center justify-center shadow-2xl shadow-[#10b981]/50 group-hover:scale-110 transition-transform">
           <svg className="w-7 h-7 lg:w-9 lg:h-9 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>

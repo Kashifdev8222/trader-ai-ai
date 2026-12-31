@@ -1,0 +1,40 @@
+# The AI Trader
+
+> The AI Trader is an AI-powered trading platform. Real-time market analysis, automated strategies and risk management across stocks, crypto, forex and commodities.
+
+Key pages and resources for The AI Trader website.
+
+## Site
+
+- [Home](https://theai-trader.com/): The AI Trader overview — live charts, market stats, how it works and registration
+- [About Us](https://theai-trader.com/about-us): what the platform is, features and how AI trading works
+- [Blog](https://theai-trader.com/blog): trading guides, market analysis and AI insights
+- [Contact Us](https://theai-trader.com/contact-us): support contact form and phone numbers
+
+## Products
+
+- [Live Chart](https://theai-trader.com/product/live-chart): interactive TradingView charts for crypto, forex and stocks with 9 timeframes
+- [AI Chart Analyser](https://theai-trader.com/product/ai-chart-analyser): upload or capture a chart image, AI detects patterns and suggests entry / stop-loss / take-profit levels
+
+## News
+
+- [Crypto News](https://theai-trader.com/crypto-news): latest crypto market news
+- [Stock News](https://theai-trader.com/stock-news): latest stock market news
+- [Forex News](https://theai-trader.com/forex-news): latest forex market news
+
+## Education (blog articles)
+
+- [What Is AI Trading](https://theai-trader.com/blog/what-is-ai-trading): how AI trading works and where it helps
+- [How to Read a Candlestick Chart](https://theai-trader.com/blog/how-to-read-candlestick-charts): candlestick basics for beginners
+- [Risk Management 101](https://theai-trader.com/blog/risk-management-for-beginners): protecting your trading capital
+- [AI vs Manual Chart Analysis](https://theai-trader.com/blog/ai-chart-analysis-vs-manual): comparing the two approaches
+- [Crypto vs Forex vs Stocks](https://theai-trader.com/blog/crypto-vs-forex-vs-stocks): which market to trade
+- [5 Common Trading Mistakes](https://theai-trader.com/blog/common-trading-mistakes): beginner mistakes and how to avoid them
+
+## Legal
+
+- [Privacy Policy](https://theai-trader.com/privacy-policy)
+- [Terms and Conditions](https://theai-trader.com/terms-conditions)
+- [Disclaimer](https://theai-trader.com/disclaimer)
+
+Trading involves risk of loss. This site provides information, not financial advice.

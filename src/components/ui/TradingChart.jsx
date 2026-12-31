@@ -32,7 +32,7 @@ export default function TradingChart() {
         {SYMBOLS.map(s=>(
           <button key={s.s} onClick={()=>setSymbol(s.s)}
             className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${
-            symbol===s.s?'bg-[var(--accent)] text-white shadow-sm':'text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg)] border border-[var(--border)]'}`}>{s.n}</button>
+            symbol===s.s?'bg-[var(--accent-btn)] text-white shadow-sm':'text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg)] border border-[var(--border)]'}`}>{s.n}</button>
         ))}
       </div>
       <div id={id} className="w-full" style={{height:450}} />

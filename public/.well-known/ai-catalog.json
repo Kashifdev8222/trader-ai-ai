@@ -1,0 +1,17 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "The AI Trader",
+    "identifier": "theai-trader.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:theai-trader.com:web:site",
+      "displayName": "The AI Trader",
+      "type": "text/html",
+      "url": "https://theai-trader.com/",
+      "description": "The AI Trader is an AI-powered trading platform. Real-time market analysis across stocks, crypto, forex and commodities, live charts, AI chart analysis and educational trading content.",
+      "tags": ["trading", "crypto", "forex", "stocks", "ai", "finance", "platform"]
+    }
+  ]
+}

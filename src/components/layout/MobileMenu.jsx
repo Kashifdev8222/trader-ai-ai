@@ -81,7 +81,7 @@ export default function MobileMenu({ open, onClose, nav, ctaLabel = 'Start Tradi
             <a
               href={ctaHref}
               onClick={onClose}
-              className="block w-full text-center py-3.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-all"
+              className="block w-full text-center py-3.5 rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-white font-semibold text-sm transition-all"
             >
               {ctaLabel}
             </a>

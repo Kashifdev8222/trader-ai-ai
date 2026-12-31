@@ -57,6 +57,8 @@ export function mountTV(containerEl, options, height) {
   let disposed = false;
   let ro = null;
   let debounceTimer = null;
+  let io = null;
+  let started = false;
 
   // Measure the card width and (re)apply the scale transform + the
   // container height so the visible chart always matches the card.
@@ -108,19 +110,43 @@ export function mountTV(containerEl, options, height) {
     debounceTimer = setTimeout(create, 250);
   };
 
-  ensureTV().then(() => {
-    if (disposed) return;
-    create();
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(scheduleCreate);
-      ro.observe(containerEl);
-    }
-    window.addEventListener('resize', scheduleCreate);
-  });
+  const begin = () => {
+    if (disposed || started) return;
+    started = true;
+    // Load the TradingView script and mount the widget — deferred until
+    // the chart is near the viewport. Each embed costs ~1.5s of JS, so
+    // this keeps the initial page load fast (LCP/TBT).
+    ensureTV().then(() => {
+      if (disposed) return;
+      create();
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver(scheduleCreate);
+        ro.observe(containerEl);
+      }
+      window.addEventListener('resize', scheduleCreate);
+    });
+  };
+
+  // Defer widget creation until the container approaches the viewport.
+  if (typeof IntersectionObserver !== 'undefined') {
+    io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          begin();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    io.observe(containerEl);
+  } else {
+    begin();
+  }
 
   return () => {
     disposed = true;
     clearTimeout(debounceTimer);
+    if (io) io.disconnect();
     if (ro) ro.disconnect();
     window.removeEventListener('resize', scheduleCreate);
     if (widget) { try { widget.remove(); } catch (e) {} }
