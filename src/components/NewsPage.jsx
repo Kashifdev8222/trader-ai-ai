@@ -65,14 +65,28 @@ export default async function NewsPage({ type = 'crypto' }) {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {news.map((item, i) => (
               <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="group block rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#10b981]/20 hover:shadow-xl hover:shadow-black/[0.05] dark:hover:shadow-black/20 hover:-translate-y-1.5 transition-all duration-500 overflow-hidden">
-                <div className="aspect-[16/10] overflow-hidden bg-[var(--bg)]">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                </div>
+                {item.image.startsWith('/') ? (
+                  /* Local themed banner — tidy gradient with a small
+                     centered brand logo, never a zoomed/stretched photo */
+                  <div className="aspect-[16/9] overflow-hidden bg-gradient-to-br from-[var(--accent-light)] via-[var(--bg)] to-[var(--bg-card)] flex flex-col items-center justify-center gap-2 group-hover:opacity-90 transition-opacity">
+                    <img
+                      src="/Theaitrader-logo.webp"
+                      alt={item.site || 'The AI Trader'}
+                      className="w-24 h-auto opacity-70"
+                      loading="lazy"
+                    />
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">{item.symbol}</span>
+                  </div>
+                ) : (
+                  <div className="aspect-[16/9] overflow-hidden bg-[var(--bg)]">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
                 <div className="p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-[11px] font-semibold text-[#10b981] uppercase bg-[#10b981]/10 px-2.5 py-1 rounded-lg">{item.symbol}</span>
