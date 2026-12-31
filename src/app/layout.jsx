@@ -58,22 +58,36 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
-        {/* Strip white background from Replain container */}
+        {/* Strip white background from Replain container.
+            The widget loads async and often renders after page load, so a
+            timed interval alone misses it. Sweep on a short timer while it
+            initializes AND watch the DOM permanently for late inserts. */}
         <Script id="replain-bg-fix" strategy="afterInteractive">
           {`
-            var fixBg = setInterval(function(){
-              var divs = document.querySelectorAll('body > div[style*="position"]');
-              for (var i = 0; i<divs.length; i++) {
-                var d = divs[i];
-                var hasReplain = d.innerHTML.indexOf('replain') > -1 || (d.querySelector && d.querySelector('iframe[src*="replain"]'));
-                if (hasReplain) {
-                  d.style.setProperty('background','transparent','important');
-                  d.style.setProperty('background-color','transparent','important');
-                  if (d.shadowRoot) d.shadowRoot.querySelectorAll('*').forEach(function(el){ el.style.setProperty('background','transparent','important'); });
+            (function(){
+              var strip = function(el){
+                if (!el || el.nodeType !== 1) return;
+                el.style.setProperty('background','transparent','important');
+                el.style.setProperty('background-color','transparent','important');
+                if (el.shadowRoot) {
+                  el.shadowRoot.querySelectorAll('*').forEach(strip);
                 }
-              }
-            }, 200);
-            setTimeout(function(){ clearInterval(fixBg); }, 8000);
+              };
+              var sweep = function(){
+                document.querySelectorAll('[class*="replain"], [id*="replain"], iframe[src*="replain"]').forEach(strip);
+                document.querySelectorAll('body > div[style*="position"]').forEach(function(d){
+                  if (d.querySelector && (d.querySelector('iframe[src*="replain"]') || d.querySelector('[class*="replain"], [id*="replain"]'))) {
+                    strip(d);
+                    d.querySelectorAll('*').forEach(strip);
+                  }
+                });
+              };
+              var n = 0;
+              var iv = setInterval(function(){ sweep(); if (++n > 75) clearInterval(iv); }, 200);
+              try {
+                new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true });
+              } catch (e) {}
+            })();
           `}
         </Script>
       </body>

@@ -116,16 +116,23 @@ body {
 .delay-5 { transition-delay: 0.15s; } .delay-6 { transition-delay: 0.18s; }
 .delay-7 { transition-delay: 0.21s; } .delay-8 { transition-delay: 0.24s; }
 
-/* ── Replain: transparent iframe container ── */
+/* ── Replain: strip the widget's white chrome ──
+   The white "rectangle" behind the chat icon lives on the widget's
+   wrapper/button divs (which carry "replain" in class or id). Target
+   the containers AND all of their descendants so no white surface
+   survives; the chat panel itself is an iframe and is unaffected. */
 iframe[src*="replain"] {
   background: transparent !important;
   background-color: transparent !important;
 }
-/* Any Replain wrapper div created by the widget */
-body > div[class*="replain"],
-body > div[id*="replain"],
+body [class*="replain"],
+body [id*="replain"],
+body [class*="replain"] *,
+body [id*="replain"] *,
 body > div:has(> iframe[src*="replain"]),
-body > div[style*="position"]:has(iframe[src*="replain"]) {
+body > div:has(> iframe[src*="replain"]) *,
+body > div[style*="position"]:has(iframe[src*="replain"]),
+body > div[style*="position"]:has(iframe[src*="replain"]) * {
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
