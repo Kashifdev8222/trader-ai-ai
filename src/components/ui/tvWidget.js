@@ -60,11 +60,15 @@ export function mountTV(containerEl, options, height) {
 
   // Measure the card width and (re)apply the scale transform + the
   // container height so the visible chart always matches the card.
+  // Wide cards (desktop): no transform — widget renders natively at
+  // the container width, crisp as before.
+  // Narrow cards (phones): widget renders internally at LOGICAL_WIDTH
+  // and is scaled down to the card width.
   const refreshScale = () => {
     if (disposed || !containerEl || !containerEl.isConnected) return null;
     const w = Math.floor(containerEl.getBoundingClientRect().width);
     if (w < 150) return null; // not laid out yet — observer will retry
-    const k = Math.min(1, w / LOGICAL_WIDTH);
+    const k = w < LOGICAL_WIDTH ? w / LOGICAL_WIDTH : 1;
     const wrap = containerEl.querySelector('div[id^="tradingview_"]');
     if (wrap) {
       wrap.style.transformOrigin = 'top left';
@@ -81,11 +85,14 @@ export function mountTV(containerEl, options, height) {
     if (widget && Math.abs(w - lastW) < 10) return;
     lastW = w;
     if (widget) { try { widget.remove(); } catch (e) {} widget = null; }
+    // Desktop/wide cards render natively at their real width; only
+    // narrow cards use the fixed logical width + scale-down.
+    const renderWidth = w < LOGICAL_WIDTH ? LOGICAL_WIDTH : w;
     try {
       widget = new window.TradingView.widget({
         ...options,
         container_id: containerEl.id,
-        width: LOGICAL_WIDTH,
+        width: renderWidth,
         height,
       });
     } catch (e) {}
