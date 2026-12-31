@@ -2,6 +2,25 @@ const KEY = process.env.FINNHUB_KEY || 'd8shhd1r01qq7apvngggd8shhd1r01qq7apvngh0
 const BASE = 'https://finnhub.io/api/v1/news';
 const CATEGORIES = { crypto: 'crypto', stock: 'stock', forex: 'forex' };
 
+// Finnhub's `image` field is mostly the publisher's LOGO (hosted on
+// static2.finnhub.io) or missing entirely — showing a stretched logo as
+// the card banner looks broken. Use only genuine article images from
+// real news hosts; everything else gets a local themed banner so every
+// card always has a proper image.
+function isRealArticleImage(url) {
+  return !!url && !url.includes('static2.finnhub.io');
+}
+
+const FALLBACK_IMAGES = ['/img1.webp', '/img2.webp', '/img3.webp'];
+
+async function fetchNews(category) {
+  const res = await fetch(`${BASE}?category=${category}&token=${KEY}`, {
+    next: { revalidate: 300 }, // 5-minute ISR
+  });
+  const data = await res.json();
+  return Array.isArray(data) ? data : [];
+}
+
 /**
  * Server-rendered news page — fetches Finnhub market news (crypto /
  * stock / forex categories, all on the free tier) at request time, so
@@ -12,22 +31,24 @@ export default async function NewsPage({ type = 'crypto' }) {
 
   let news = [];
   try {
-    const res = await fetch(`${BASE}?category=${CATEGORIES[type] || CATEGORIES.crypto}&token=${KEY}`, {
-      next: { revalidate: 300 }, // 5-minute ISR
-    });
-    const data = await res.json();
-    if (Array.isArray(data)) {
-      news = data.slice(0, 12).map((a) => ({
-        title: a.headline || '',
-        image: a.image || '',
-        site: a.source || '',
-        publisher: a.source || '',
-        url: a.url || '#',
-        text: a.summary || '',
-        symbol: a.related || type.toUpperCase(),
-        publishedDate: a.datetime ? new Date(a.datetime * 1000).toISOString().slice(0, 10) : '',
-      }));
+    let items = await fetchNews(CATEGORIES[type] || CATEGORIES.crypto);
+    // The forex category usually returns very few articles — fill the
+    // page with general market news after the forex-specific items.
+    if (type === 'forex' && items.length < 8) {
+      const extra = await fetchNews('general');
+      const seen = new Set(items.map((a) => a.id));
+      items = items.concat(extra.filter((a) => !seen.has(a.id)));
     }
+    news = items.slice(0, 12).map((a, i) => ({
+      title: a.headline || '',
+      image: isRealArticleImage(a.image) ? a.image : FALLBACK_IMAGES[i % FALLBACK_IMAGES.length],
+      site: a.source || '',
+      publisher: a.source || '',
+      url: a.url || '#',
+      text: a.summary || '',
+      symbol: a.related || type.toUpperCase(),
+      publishedDate: a.datetime ? new Date(a.datetime * 1000).toISOString().slice(0, 10) : '',
+    }));
   } catch (e) {
     news = [];
   }
@@ -45,11 +66,12 @@ export default async function NewsPage({ type = 'crypto' }) {
             {news.map((item, i) => (
               <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="group block rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#10b981]/20 hover:shadow-xl hover:shadow-black/[0.05] dark:hover:shadow-black/20 hover:-translate-y-1.5 transition-all duration-500 overflow-hidden">
                 <div className="aspect-[16/10] overflow-hidden bg-[var(--bg)]">
-                  {item.image ? (
-                    <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[var(--text-muted)] text-sm font-medium">{item.site}</div>
-                  )}
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="p-5">
                   <div className="flex items-center gap-2 mb-3">
