@@ -233,3 +233,12 @@ body > div[style*="position"]:has(iframe[src*="replain"]) * {
     padding-left: 88px !important;
   }
 }
+
+/* ── TradingView: never exceed the container ──
+   Belt & braces on top of the px-width manager — even if the widget
+   picks a wider size at init, the wrapper and iframe get capped to
+   the card's width so the chart can't clip to the left. */
+div[id^="tradingview_"][id$="-wrapper"],
+div[id^="tradingview_"][id$="-wrapper"] iframe {
+  max-width: 100% !important;
+}

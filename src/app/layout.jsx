@@ -40,7 +40,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body data-build="tv-fix-v2">
         {/* Default to dark theme before hydration (matches the site's dark-first design) */}
         <Script id="dark-init" strategy="beforeInteractive">
           {`document.documentElement.classList.add('dark');`}
