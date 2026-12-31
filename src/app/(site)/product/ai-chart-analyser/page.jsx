@@ -6,6 +6,7 @@ import {
   HiLightBulb, HiQuestionMarkCircle, HiCamera, HiChip,
   HiStar, HiSparkles, HiCheck, HiX, HiSearch, HiCurrencyDollar,
 } from 'react-icons/hi';
+import { mountTV } from '../../../../components/ui/tvWidget';
 
 /* ============================================================
    DATA
@@ -41,31 +42,21 @@ const CHART_DATA = {
 };
 
 /* ============================================================
-   TV LOADER
+   TV LOADER — mountTV renders at the container's true pixel
+   width and recreates on resize (see tvWidget.js)
    ============================================================ */
 function useTV(containerId, symbol) {
   useEffect(() => {
     if (!containerId) return;
-    const load = () => {
-      if (window.TradingView) {
-        try {
-          new window.TradingView.widget({
-            container_id: containerId, symbol, interval: '60', theme: 'dark',
-            style: '1', locale: 'en', toolbar_bg: '#131620',
-            enable_publishing: false, hide_side_toolbar: true, hide_top_toolbar: true,
-            allow_symbol_change: false,
-            // autosize follows the container width on small screens
-            autosize: true,
-          });
-        } catch (e) {}
-        return;
-      }
-      const s = document.createElement('script');
-      s.src = 'https://s3.tradingview.com/tv.js';
-      s.async = true; s.onload = load;
-      document.head.appendChild(s);
-    };
-    load();
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    return mountTV(el, {
+      symbol, interval: '60', theme: 'dark',
+      style: '1', locale: 'en', toolbar_bg: '#131620',
+      enable_publishing: false,
+      hide_side_toolbar: true, hide_top_toolbar: true,
+      allow_symbol_change: false,
+    }, 380);
   }, [containerId, symbol]);
 }
 
