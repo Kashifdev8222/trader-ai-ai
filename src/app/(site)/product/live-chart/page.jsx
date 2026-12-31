@@ -211,7 +211,7 @@ export default function LiveChartPage() {
             )}
           </div>
           {/* Interval */}
-          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border)]">
+          <div className="flex flex-wrap items-center gap-1 p-0.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border)]">
             {INTERVALS.map(iv => (
               <button key={iv.v} onClick={() => setInterval(iv.v)}
                 className={`px-2.5 py-2 text-[11px] font-semibold rounded-md transition-all whitespace-nowrap ${

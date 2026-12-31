@@ -367,7 +367,7 @@ export default function AiChartAnalyserPage() {
           <p className="text-[15px] text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed mb-3">
             Upload a chart image — AI detects patterns, trend and suggests Entry / SL / TP
           </p>
-          <div className="flex items-center justify-center gap-4 text-[13px] text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5"><HiStar className="w-4 h-4 text-amber-400"/> 4.8/5 accuracy</span>
             <span className="w-1 h-1 rounded-full bg-[var(--border)]"/>
             <span>1 free analysis/day</span>

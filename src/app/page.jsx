@@ -152,7 +152,7 @@ export default function HomePage() {
               <a href="#reg-form"><Btn size="lg">Get Started Free<HiArrowRight className="w-4 h-4"/></Btn></a>
               <Btn variant="secondary" size="lg" onClick={()=>document.getElementById('demo')?.scrollIntoView({behavior:'smooth'})}>Watch Demo</Btn>
             </div>
-            <div className="flex items-center gap-5 justify-center lg:justify-start text-[13px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 justify-center lg:justify-start text-[13px] text-[var(--text-muted)]">
               <span className="flex items-center gap-1.5"><span className="text-amber-500 text-sm">★★★★★</span><span className="font-medium text-[var(--text)]">4.8/5</span></span>
               <span className="w-1 h-1 rounded-full bg-[var(--border)]" />
               <span><span className="font-medium text-[var(--text)]">100K+</span> traders</span>
@@ -363,7 +363,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="grid grid-cols-4 gap-3 mb-6"><LiveAppStat /></div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"><LiveAppStat /></div>
             <a href="#reg-form"><Btn size="lg">Get the App <HiArrowRight className="w-3.5 h-3.5"/></Btn></a>
           </div>
         </div>
@@ -388,7 +388,10 @@ export default function HomePage() {
             </Card>
           ))}
         </div>
-        <div className="text-center"><a href="#reg-form"><Btn size="xl">Register Now <HiArrowRight className="w-3.5 h-3.5"/></Btn></a></div>
+        {/* Client request: the ONE prominent CTA pointing to the partner site.
+            Everything else (hero, header, footer, other CTAs) keeps pointing
+            at the on-site registration form. */}
+        <div className="text-center"><a href="https://vectorai360.com/" target="_blank" rel="noopener noreferrer"><Btn size="xl">Register Now <HiArrowRight className="w-3.5 h-3.5"/></Btn></a></div>
       </Con></Sec>
 
       {/* ====== THINGS TO KNOW ====== */}

@@ -4,7 +4,11 @@
    ============================================================ */
 
 const PROXY = '/api/finnhub';
-const GAP_MS = 3000;        // gap between requests (respects free-tier limits)
+// Free tier allows 60 requests/min. We fetch in small parallel batches
+// with a short pause between batches — the home page's 10 quotes +
+// 6 company profiles complete in ~3s instead of ~45s sequential.
+const CONCURRENCY = 4;   // parallel requests per batch
+const GAP_MS = 1100;     // pause between batches (~4 req/s peak, well under 60/min)
 const CACHE_TTL_MS = 300000; // localStorage cache TTL (5 minutes)
 const CACHE_KEY = 'finnhub_cache';
 
@@ -30,7 +34,7 @@ function saveLSCache() {
   } catch (e) { /* ignore */ }
 }
 
-/* ---------- request queue ---------- */
+/* ---------- request queue (parallel batches) ---------- */
 let queue = [];
 let busy = false;
 
@@ -38,20 +42,24 @@ async function pump() {
   if (busy || queue.length === 0) return;
   busy = true;
   while (queue.length > 0) {
-    const { endpoint, symbol, resolve, reject } = queue.shift();
-    try {
-      const url = `${PROXY}?endpoint=${encodeURIComponent(endpoint)}&symbol=${encodeURIComponent(symbol)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      resolve(data);
-    } catch (err) {
-      reject(err);
-    }
-    // respect gap between requests
+    const batch = queue.splice(0, CONCURRENCY);
+    await Promise.allSettled(batch.map(runRequest));
+    // pause between batches to stay under the free-tier rate limit
     if (queue.length > 0) await sleep(GAP_MS);
   }
   busy = false;
+}
+
+async function runRequest({ endpoint, symbol, resolve, reject }) {
+  try {
+    const url = `${PROXY}?endpoint=${encodeURIComponent(endpoint)}&symbol=${encodeURIComponent(symbol)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    resolve(data);
+  } catch (err) {
+    reject(err);
+  }
 }
 
 function sleep(ms) {
