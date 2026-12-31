@@ -33,3 +33,6 @@ starlightbitvox-au.com/
 .next/
 next-env.d.ts
 out/
+
+# Diagnostic screenshots
+scripts/shots/
