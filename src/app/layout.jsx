@@ -37,14 +37,24 @@ export const viewport = {
   themeColor: '#0A0B0F',
 }
 
+// Never let browsers/ISPs serve a stale HTML document — chart/widget
+// fixes were being masked by cached copies of the page.
+export const headers = () => ({ 'Cache-Control': 'no-store' })
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body data-build="tv-fix-v2">
+      <body data-build="v1.5-badge">
         {/* Default to dark theme before hydration (matches the site's dark-first design) */}
         <Script id="dark-init" strategy="beforeInteractive">
           {`document.documentElement.classList.add('dark');`}
         </Script>
+
+        {/* Tiny build badge — lets support confirm exactly which build a
+            visitor's device is actually running. Bottom-left, unobtrusive. */}
+        <div className="fixed bottom-1 left-1 z-[60] text-[9px] leading-none opacity-50 text-[var(--text-muted)] pointer-events-none select-none">
+          b:v1.5
+        </div>
 
         {children}
 
