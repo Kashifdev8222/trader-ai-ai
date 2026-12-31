@@ -2,16 +2,12 @@ const KEY = process.env.FINNHUB_KEY || 'd8shhd1r01qq7apvngggd8shhd1r01qq7apvngh0
 const BASE = 'https://finnhub.io/api/v1/news';
 const CATEGORIES = { crypto: 'crypto', stock: 'stock', forex: 'forex' };
 
-// Finnhub's `image` field is mostly the publisher's LOGO (hosted on
-// static2.finnhub.io) or missing entirely — showing a stretched logo as
-// the card banner looks broken. Use only genuine article images from
-// real news hosts; everything else gets a local themed banner so every
-// card always has a proper image.
+// Always use the API's own image. Finnhub-hosted images (static2.finnhub.io)
+// are publisher logos — show them contained at a neat size. Genuine article
+// photos from real news hosts are cover-cropped like a normal news card.
 function isRealArticleImage(url) {
   return !!url && !url.includes('static2.finnhub.io');
 }
-
-const FALLBACK_IMAGES = ['/img1.webp', '/img2.webp', '/img3.webp'];
 
 async function fetchNews(category) {
   const res = await fetch(`${BASE}?category=${category}&token=${KEY}`, {
@@ -39,9 +35,10 @@ export default async function NewsPage({ type = 'crypto' }) {
       const seen = new Set(items.map((a) => a.id));
       items = items.concat(extra.filter((a) => !seen.has(a.id)));
     }
-    news = items.slice(0, 12).map((a, i) => ({
+    news = items.slice(0, 12).map((a) => ({
       title: a.headline || '',
-      image: isRealArticleImage(a.image) ? a.image : FALLBACK_IMAGES[i % FALLBACK_IMAGES.length],
+      image: a.image || '',
+      isRealImage: isRealArticleImage(a.image),
       site: a.source || '',
       publisher: a.source || '',
       url: a.url || '#',
@@ -65,26 +62,33 @@ export default async function NewsPage({ type = 'crypto' }) {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {news.map((item, i) => (
               <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="group block rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#10b981]/20 hover:shadow-xl hover:shadow-black/[0.05] dark:hover:shadow-black/20 hover:-translate-y-1.5 transition-all duration-500 overflow-hidden">
-                {item.image.startsWith('/') ? (
-                  /* Local themed banner — tidy gradient with a small
-                     centered brand logo, never a zoomed/stretched photo */
-                  <div className="aspect-[16/9] overflow-hidden bg-gradient-to-br from-[var(--accent-light)] via-[var(--bg)] to-[var(--bg-card)] flex flex-col items-center justify-center gap-2 group-hover:opacity-90 transition-opacity">
-                    <img
-                      src="/Theaitrader-logo.webp"
-                      alt={item.site || 'The AI Trader'}
-                      className="w-24 h-auto opacity-70"
-                      loading="lazy"
-                    />
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">{item.symbol}</span>
-                  </div>
+                {item.image ? (
+                  item.isRealImage ? (
+                    /* Genuine article photo — cover-crop like a normal news card */
+                    <div className="aspect-[16/9] overflow-hidden bg-[var(--bg)]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : (
+                    /* API image is a publisher logo — show it contained,
+                       centered, at a neat size (never stretched) */
+                    <div className="aspect-[16/9] overflow-hidden bg-[var(--bg)] flex items-center justify-center p-8">
+                      <img
+                        src={item.image}
+                        alt={item.site}
+                        className="max-w-[70%] max-h-[70%] object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                  )
                 ) : (
-                  <div className="aspect-[16/9] overflow-hidden bg-[var(--bg)]">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                    />
+                  /* API returned no image at all — plain text banner */
+                  <div className="aspect-[16/9] overflow-hidden bg-[var(--bg)] flex items-center justify-center">
+                    <span className="text-[12px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">{item.site}</span>
                   </div>
                 )}
                 <div className="p-5">
