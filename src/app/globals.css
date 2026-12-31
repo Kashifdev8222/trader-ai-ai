@@ -234,11 +234,8 @@ body > div[style*="position"]:has(iframe[src*="replain"]) * {
   }
 }
 
-/* ── TradingView: never exceed the container ──
-   Belt & braces on top of the px-width manager — even if the widget
-   picks a wider size at init, the wrapper and iframe get capped to
-   the card's width so the chart can't clip to the left. */
-div[id^="tradingview_"][id$="-wrapper"],
-div[id^="tradingview_"][id$="-wrapper"] iframe {
-  max-width: 100% !important;
-}
+/* ── TradingView scale-to-fit ──
+   The widget renders internally at 480px and mountTV() scales the
+   wrapper with a CSS transform to the card width. The card's own
+   overflow-hidden clips the unscaled layout box (480px) so the page
+   itself never scrolls sideways. */

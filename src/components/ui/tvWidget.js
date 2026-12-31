@@ -1,20 +1,24 @@
 /* ============================================================
-   TradingView widget manager — one shared loader + a mount
-   helper that keeps the widget at the container's TRUE pixel
-   width.
+   TradingView widget manager — scale-to-fit rendering.
 
-   Why this exists: `new TradingView.widget({ width: '100%' })`
-   renders the iframe at the width measured at creation time and
-   never re-measures, so on phones (or after rotation / layout
-   shifts / StrictMode double-mounts) the chart renders wider than
-   its card and gets clipped — the "chart sits to the left" bug.
+   Why: on narrow screens the widget's INTERNAL layout (its own
+   mobile CSS, price scale, legend) can render left-shifted or
+   clipped, depending on device/browser. We remove that variable
+   entirely:
 
-   mountTV():
-   - measures container.getBoundingClientRect().width
-   - renders the widget at that exact px width
-   - recreates it (debounced) when the width changes materially
-   - removes the widget on cleanup (fixes double-iframe stacking)
+   - the iframe ALWAYS renders internally at LOGICAL_WIDTH (480px),
+     a width where TradingView's layout is always correct
+   - the wrapper is then scaled with CSS transform to exactly the
+     card's real width, so the visible chart always fills the card
+     edge-to-edge on every device
+   - the scale is refreshed on resize/rotation without recreating
+     the widget; the widget itself is recreated only when the card
+     width changes materially
+
+   Usage: mountTV(containerEl, options, height)
    ============================================================ */
+
+const LOGICAL_WIDTH = 480; // px rendered inside the iframe
 
 let tvReady = null;
 export function ensureTV() {
@@ -40,11 +44,11 @@ export function ensureTV() {
 
 /**
  * Mount a TradingView widget into `containerEl` (must have an id),
- * sized to the container's real width.
+ * scaled to fill the container exactly.
  *
  * @param {HTMLElement} containerEl
  * @param {object} options  widget options WITHOUT width/height/container_id
- * @param {number} height   fixed widget height in px
+ * @param {number} height   widget height in px (at LOGICAL_WIDTH)
  * @returns {() => void}    cleanup — removes the widget
  */
 export function mountTV(containerEl, options, height) {
@@ -54,26 +58,47 @@ export function mountTV(containerEl, options, height) {
   let ro = null;
   let debounceTimer = null;
 
-  const create = () => {
-    if (disposed || !containerEl || !containerEl.isConnected) return;
+  // Measure the card width and (re)apply the scale transform + the
+  // container height so the visible chart always matches the card.
+  const refreshScale = () => {
+    if (disposed || !containerEl || !containerEl.isConnected) return null;
     const w = Math.floor(containerEl.getBoundingClientRect().width);
-    if (w < 150) return; // container not laid out yet — ResizeObserver will retry
-    if (widget && Math.abs(w - lastW) < 10) return; // no material change
+    if (w < 150) return null; // not laid out yet — observer will retry
+    const k = Math.min(1, w / LOGICAL_WIDTH);
+    const wrap = containerEl.querySelector('div[id^="tradingview_"]');
+    if (wrap) {
+      wrap.style.transformOrigin = 'top left';
+      wrap.style.transform = k < 0.999 ? `scale(${k})` : 'none';
+    }
+    containerEl.style.height = `${Math.round(height * k)}px`;
+    return w;
+  };
+
+  const create = () => {
+    const w = refreshScale();
+    if (w === null) return;
+    // Width unchanged materially → scale was already refreshed, done.
+    if (widget && Math.abs(w - lastW) < 10) return;
     lastW = w;
     if (widget) { try { widget.remove(); } catch (e) {} widget = null; }
     try {
       widget = new window.TradingView.widget({
         ...options,
         container_id: containerEl.id,
-        width: w,
+        width: LOGICAL_WIDTH,
         height,
       });
     } catch (e) {}
+    // The wrapper may be inserted/relaid out asynchronously — re-apply
+    // the scale a few times until it sticks.
+    refreshScale();
+    setTimeout(refreshScale, 150);
+    setTimeout(refreshScale, 1200);
   };
 
   const scheduleCreate = () => {
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(create, 300);
+    debounceTimer = setTimeout(create, 250);
   };
 
   ensureTV().then(() => {
