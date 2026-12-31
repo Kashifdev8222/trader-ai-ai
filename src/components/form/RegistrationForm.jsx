@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useRouter } from 'next/navigation'
 import 'intl-tel-input/styles'
 import { HiArrowRight, HiLockClosed } from 'react-icons/hi'
 import { detectCountry } from '../../lib/geo'
@@ -29,7 +31,7 @@ export default function RegistrationForm({
   submitLabel = 'Create Account For Free',
   trustText = 'Creating an account costs nothing. A personal account manager will phone you and help you get started.',
 }) {
-  const navigate = useNavigate()
+  const router = useRouter()
   const [fields, setFields] = useState(initialFields)
   const [status, setStatus] = useState(STATUS.idle)
   const [phoneError, setPhoneError] = useState('')
@@ -142,7 +144,7 @@ export default function RegistrationForm({
       setStatus(STATUS.success)
       setFields(initialFields)
       iti?.setNumber('')
-      navigate('/thank-you')
+      router.push('/thank-you')
     } catch {
       // Endpoint rate-limits to 3 attempts / 5 min per IP.
       setStatus(STATUS.error)

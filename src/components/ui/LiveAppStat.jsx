@@ -1,3 +1,5 @@
+'use client'
+
 import { useMarketData } from './MarketDataProvider';
 
 export default function LiveAppStat() {

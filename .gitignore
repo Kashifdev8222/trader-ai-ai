@@ -28,3 +28,8 @@ dist-ssr
 
 # Separate project, own git repo
 starlightbitvox-au.com/
+
+# Next.js
+.next/
+next-env.d.ts
+out/

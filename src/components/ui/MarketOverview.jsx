@@ -1,3 +1,5 @@
+'use client'
+
 import { useMarketData } from './MarketDataProvider';
 
 const INDICES = ['SPY','QQQ','DIA','IWM'];
