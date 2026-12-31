@@ -253,7 +253,7 @@ export default function LiveChartPage() {
              ================================================================ */}
         <div className="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--bg-card)] shadow-[var(--shadow-md)] mb-6">
           {/* Chart Top Bar */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] bg-[var(--bg-alt)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[var(--border)] bg-[var(--bg-alt)]">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[var(--green)] animate-pulse shadow-[0_0_6px_rgba(14,165,113,0.5)]"/>

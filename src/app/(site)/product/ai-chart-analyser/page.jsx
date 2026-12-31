@@ -287,7 +287,7 @@ function LiveChartTab() {
 
         {/* Chart */}
         <div className="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--bg-card)] shadow-[var(--shadow-sm)]">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg-alt)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg-alt)]">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)] animate-pulse"/>
               <span className="text-[12px] font-bold text-[var(--text)]">{active?.n || 'BTC/USDT'}</span>

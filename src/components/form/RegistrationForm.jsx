@@ -167,7 +167,7 @@ export default function RegistrationForm({
           style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
         />
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label htmlFor={`${idPrefix}-first`} className="block text-sm font-medium text-[var(--text)] mb-1.5">First Name</label>
             <input

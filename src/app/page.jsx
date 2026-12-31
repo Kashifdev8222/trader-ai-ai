@@ -1,11 +1,12 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react';
-import { HiArrowRight, HiChevronDown, HiSun, HiMoon, HiUserGroup, HiChartBar, HiTrendingUp, HiCurrencyDollar, HiGlobeAlt, HiSparkles, HiShieldCheck, HiLightBulb, HiCode, HiEmojiHappy, HiCube, HiPlay, HiUserAdd, HiLightningBolt, HiDesktopComputer, HiPuzzle, HiKey, HiCash, HiLockClosed, HiAcademicCap, HiBriefcase, HiChip, HiCog, HiClipboardList, HiExclamation, HiBadgeCheck, HiScale, HiSupport, HiStar, HiDatabase } from 'react-icons/hi';
+import { HiArrowRight, HiChevronDown, HiSun, HiMoon, HiMenu, HiX, HiUserGroup, HiChartBar, HiTrendingUp, HiCurrencyDollar, HiGlobeAlt, HiSparkles, HiShieldCheck, HiLightBulb, HiCode, HiEmojiHappy, HiCube, HiPlay, HiUserAdd, HiLightningBolt, HiDesktopComputer, HiPuzzle, HiKey, HiCash, HiLockClosed, HiAcademicCap, HiBriefcase, HiChip, HiCog, HiClipboardList, HiExclamation, HiBadgeCheck, HiScale, HiSupport, HiStar, HiDatabase } from 'react-icons/hi';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HERO_CONTENT, FORM_CONTENT, ABOUT_CONTENT, FEATURES, HOW_IT_WORKS, WHY_AI, MARKETS, WHO_IS_IT_FOR, APP_SECTION, WHY_CHOOSE_US, THINGS_TO_KEEP_IN_MIND, FAQ_ITEMS } from '../data/content';
 import RegistrationForm from '../components/form/RegistrationForm';
+import MobileMenu from '../components/layout/MobileMenu';
 import LiveTicker from '../components/ui/LiveTicker';
 import MarketOverview from '../components/ui/MarketOverview';
 import TradingChart from '../components/ui/TradingChart';
@@ -87,10 +88,14 @@ const NAV = [
 export default function HomePage() {
   const pathname = usePathname();
   const [dark, setDark] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
   }, [dark]);
+
+  // Close the mobile menu on navigation
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   // Scroll reveal animations
   useEffect(() => {
@@ -105,6 +110,7 @@ export default function HomePage() {
     <div className="bg-[var(--bg)] min-h-screen text-[var(--text)]">
 
       {/* ====== HEADER ====== */}
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} nav={NAV} />
       <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg)]/85 backdrop-blur-xl border-b border-[var(--border)]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8 flex items-center justify-between h-[64px]">
           <Logo />
@@ -122,7 +128,9 @@ export default function HomePage() {
           <div className="hidden lg:block">
             <a href="#reg-form"><Btn size="sm">Start Trading</Btn></a>
           </div>
-          <button className="lg:hidden p-2 text-[var(--text-secondary)]" aria-label="Open menu"><svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text)]" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
+            {menuOpen ? <HiX className="w-6 h-6" /> : <HiMenu className="w-6 h-6" />}
+          </button>
         </div>
       </header>
 

@@ -219,3 +219,10 @@ body > div[style*="position"]:has(iframe[src*="replain"]) * {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 2px var(--accent-light) !important;
 }
+
+/* Very small screens: give the number more room next to flag + dial code */
+@media (max-width: 400px) {
+  .phone-iti .iti__tel-input {
+    padding-left: 88px !important;
+  }
+}

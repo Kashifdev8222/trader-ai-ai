@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react';
-import { HiSun, HiMoon, HiChevronDown } from 'react-icons/hi';
+import { useEffect, useState } from 'react';
+import { HiSun, HiMoon, HiChevronDown, HiMenu, HiX } from 'react-icons/hi';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
+import MobileMenu from './MobileMenu';
 
 const NAV = [
   { label: 'Home', href: '/' },{ label: 'About Us', href: '/about-us' },
@@ -36,12 +37,18 @@ function NavDropdown({ label, items, pathname }) {
 export default function SiteHeader() {
   const pathname = usePathname();
   const [dark, setDark] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
   const toggle = () => {
     setDark(!dark);
     document.documentElement.classList.toggle('dark', !dark);
   };
 
+  // Close the mobile menu on navigation
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
+
   return (
+    <>
+    <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} nav={NAV} />
     <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg)]/85 backdrop-blur-xl border-b border-[var(--border)]">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8 flex items-center justify-between h-[64px]">
         <Logo />
@@ -54,8 +61,11 @@ export default function SiteHeader() {
           <button onClick={toggle} className="ml-2 w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/30 transition-colors">{dark?<HiSun className="w-4 h-4"/>:<HiMoon className="w-4 h-4"/>}</button>
         </nav>
         <a href="/#reg-form" className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-semibold rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white transition-all">Start Trading</a>
-        <button className="lg:hidden p-2 text-[var(--text-secondary)]" aria-label="Open menu"><svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text)]" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
+          {menuOpen ? <HiX className="w-6 h-6" /> : <HiMenu className="w-6 h-6" />}
+        </button>
       </div>
     </header>
+    </>
   );
 }
