@@ -31,10 +31,12 @@ export default function TVMiniChart({ symbol = 'SPY', title = '' }) {
       try {
         new window.TradingView.widget({
           container_id: id, symbol, interval: 'D', theme: 'dark',
-          style: '1', locale: 'en', width: '100%', height: 250,
-          toolbar_bg: '#131620', enable_publishing: false,
+          style: '1', locale: 'en', toolbar_bg: '#131620',
+          enable_publishing: false,
           hide_top_toolbar: true, hide_side_toolbar: true,
           allow_symbol_change: false,
+          // autosize follows the container width on small screens
+          autosize: true,
         });
       } catch(e) {}
     });
@@ -43,7 +45,7 @@ export default function TVMiniChart({ symbol = 'SPY', title = '' }) {
   return (
     <div className="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--bg-card)]">
       {title && <div className="px-4 py-2 border-b border-[var(--border)] text-xs font-semibold text-[var(--text)]">{title}</div>}
-      <div id={id} className="w-full" style={{minHeight:250}} />
+      <div id={id} className="w-full" style={{height:250}} />
     </div>
   );
 }

@@ -72,7 +72,8 @@ function useTV(containerId, symbol, interval) {
             enable_publishing: false, hide_side_toolbar: false,
             allow_symbol_change: true,
             studies: ['MASimple@tv-basicstudies', 'RSI@tv-basicstudies', 'MACD@tv-basicstudies'],
-            width: '100%', height: 560,
+            // autosize follows the container width on small screens
+            autosize: true,
           });
         } catch (e) {}
         return;
@@ -276,7 +277,7 @@ export default function LiveChartPage() {
             </div>
           </div>
           {/* TV Widget */}
-          <div id={tvId} style={{ minHeight: 520 }}/>
+          <div id={tvId} style={{ height: 520 }}/>
         </div>
 
         {/* ================================================================

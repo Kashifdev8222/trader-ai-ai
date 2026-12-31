@@ -33,7 +33,7 @@ export default function LiveTicker() {
             <button onClick={()=>setActive('crypto')} className={`px-3 py-1.5 text-[11px] font-semibold rounded-lg ${active==='crypto'?'bg-[var(--accent)] text-white':'bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border)]'}`}>Crypto</button>
           </div>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {data.map((d,i)=>(
             <div key={i} className="rounded-xl bg-[var(--bg-card)] border border-[var(--border)] p-3.5">
               <div className="flex items-center justify-between mb-1.5">

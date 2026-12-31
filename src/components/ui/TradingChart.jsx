@@ -36,7 +36,9 @@ export default function TradingChart() {
           style: '1', locale: 'en', toolbar_bg: '#131620',
           enable_publishing: false, hide_side_toolbar: true,
           allow_symbol_change: false, studies: ['MASimple@tv-basicstudies'],
-          width: '100%', height: 450,
+          // autosize follows the container width on rotation/resize so the
+          // chart never renders wider than its card on small screens
+          autosize: true,
         });
       } catch(e) {}
     });
@@ -51,7 +53,7 @@ export default function TradingChart() {
             symbol===s.s?'bg-[var(--accent)] text-white shadow-sm':'text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg)] border border-[var(--border)]'}`}>{s.n}</button>
         ))}
       </div>
-      <div id={id} className="w-full" style={{minHeight:450}} />
+      <div id={id} className="w-full" style={{height:450}} />
     </div>
   );
 }

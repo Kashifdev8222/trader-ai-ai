@@ -53,7 +53,9 @@ function useTV(containerId, symbol) {
             container_id: containerId, symbol, interval: '60', theme: 'dark',
             style: '1', locale: 'en', toolbar_bg: '#131620',
             enable_publishing: false, hide_side_toolbar: true, hide_top_toolbar: true,
-            allow_symbol_change: false, width: '100%', height: 380,
+            allow_symbol_change: false,
+            // autosize follows the container width on small screens
+            autosize: true,
           });
         } catch (e) {}
         return;
@@ -300,7 +302,7 @@ function LiveChartTab() {
               </div>
             )}
           </div>
-          <div id={tvId} style={{ minHeight: 380 }}/>
+          <div id={tvId} style={{ height: 380 }}/>
         </div>
 
         <p className="text-center text-[12px] text-[var(--text-muted)] mt-3">
