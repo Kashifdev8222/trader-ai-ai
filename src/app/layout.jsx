@@ -54,7 +54,7 @@ export const headers = () => ({ 'Cache-Control': 'no-store' })
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.variable} data-build="v1.12-desktop100">
+      <body className={inter.variable} data-build="v1.13-input-defer">
         {/* Default to dark theme before hydration (matches the site's dark-first design) */}
         <Script id="dark-init" strategy="beforeInteractive">
           {`document.documentElement.classList.add('dark');`}
@@ -63,7 +63,7 @@ export default function RootLayout({ children }) {
         {/* Tiny build badge — lets support confirm exactly which build a
             visitor's device is actually running. Bottom-left, unobtrusive. */}
         <div className="fixed bottom-1 left-1 z-[60] text-[9px] leading-none text-[var(--text-muted)] pointer-events-none select-none">
-          b:v1.12
+          b:v1.13
         </div>
 
         {children}
