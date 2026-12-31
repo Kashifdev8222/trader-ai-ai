@@ -6,7 +6,9 @@ export default function NotFound() {
   return (
     <div className="bg-[var(--bg)] min-h-screen text-[var(--text)]">
       <SiteHeader />
-      <GenericPage title="Page Not Found" subtitle="The page you're looking for doesn't exist." />
+      <main>
+        <GenericPage title="Page Not Found" subtitle="The page you're looking for doesn't exist." />
+      </main>
       <SiteFooter />
     </div>
   );

@@ -134,6 +134,7 @@ export default function HomePage() {
         </div>
       </header>
 
+      <main>
       {/* ====== HERO ====== */}
       <section id="reg-form" className="relative mt-16 py-16 lg:py-20 overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--accent-btn)]/[0.03] rounded-full blur-3xl pointer-events-none" />
@@ -444,6 +445,8 @@ export default function HomePage() {
           <p className="text-[13px] text-[var(--text-muted)]">Free to start. $250 minimum deposit. No hidden fees.</p>
         </div>
       </Con></Sec>
+
+      </main>
 
       {/* ====== FOOTER ====== */}
       <footer className="border-t border-[var(--border)] bg-[var(--bg-alt)]">

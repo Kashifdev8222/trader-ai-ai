@@ -127,7 +127,10 @@ export function mountTV(containerEl, options, height) {
     });
   };
 
-  // Defer widget creation until the container approaches the viewport.
+  // Defer widget creation until the container actually reaches the
+  // viewport (the negative bottom margin excludes the bottom strip, so
+  // charts just below the fold stay deferred until the user scrolls).
+  // Each embed costs ~1.5s of JS, so this keeps initial load clean.
   if (typeof IntersectionObserver !== 'undefined') {
     io = new IntersectionObserver(
       (entries) => {
@@ -136,7 +139,7 @@ export function mountTV(containerEl, options, height) {
           begin();
         }
       },
-      { rootMargin: '600px 0px' }
+      { rootMargin: '0px 0px 300px 0px' }
     );
     io.observe(containerEl);
   } else {
