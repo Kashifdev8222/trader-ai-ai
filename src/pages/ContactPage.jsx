@@ -1,42 +1,6 @@
-import { useState, useEffect } from 'react';
-import { HiArrowRight } from 'react-icons/hi';
-import PhoneInputLib from 'react-phone-input-2';
-import 'react-phone-input-2/lib/style.css';
-const PhoneInput = PhoneInputLib.default || PhoneInputLib;
+import RegistrationForm from '../components/form/RegistrationForm';
 
 export default function ContactPage() {
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '' });
-  const [phoneCountry, setPhoneCountry] = useState('us');
-  useEffect(() => {
-    // Detect country by IP via our own API (no CORS, server-side geo)
-    fetch('/api/geo')
-      .then(r => r.json())
-      .then(d => {
-        if (d.country_code) {
-          setPhoneCountry(d.country_code.toLowerCase());
-        }
-      })
-      .catch(() => {
-        // Fallback to browser language
-        const l = navigator.language || '';
-        const cc = l.split('-')[1]?.toLowerCase() || l.split('-')[0]?.toLowerCase();
-        if (cc) setPhoneCountry(cc);
-      });
-  }, []);
-  const [status, setStatus] = useState('idle');
-  const hc = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
-  const submit = async (e) => {
-    e.preventDefault(); setStatus('loading');
-    try {
-      const res = await fetch('/api/submit-lead', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ firstName: form.firstName, lastName: form.lastName, email: form.email, phone: form.phone }),
-      });
-      const data = await res.json();
-      if (data.status === 'success') { window.location.href = '/thank-you'; }
-      else { setStatus('error'); }
-    } catch (err) { setStatus('error'); }
-  };
 
   return (
     <div className="pt-28 pb-20">
@@ -57,31 +21,9 @@ export default function ContactPage() {
           <div className="relative rounded-xl bg-[var(--bg-card)] border border-[var(--border)] p-6 shadow-[var(--shadow-md)] overflow-hidden">
             <div className="absolute -top-10 right-10 w-40 h-40 bg-[#10b981]/[0.03] rounded-full blur-2xl pointer-events-none" />
             <h2 className="text-xl font-bold text-[var(--text)] mb-6 relative z-10">Send us a message</h2>
-            {status === 'success' ? (
-              <div className="text-center py-10 relative z-10">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#10b981]/15 to-[#10b981]/5 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-[#10b981]/10">
-                  <svg className="w-10 h-10 text-[#10b981]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg>
-                </div>
-                <h3 className="text-xl font-bold text-[var(--text)] mb-2">Message Sent!</h3>
-                <p className="text-[var(--text-secondary)]">We will get back to you within 24 hours.</p>
-              </div>
-            ) : (
-              <form onSubmit={submit} autoComplete="off" className="space-y-4 relative z-10">
-                {[{ n: 'firstName', l: 'First Name' }, { n: 'lastName', l: 'Last Name' }, { n: 'email', l: 'Email' }].map((f) => (
-                  <div key={f.n}>
-                    <label className="block text-sm font-semibold text-[var(--text)] mb-1.5">{f.l}</label>
-                    <input name={f.n} value={form[f.n]} onChange={hc} required placeholder={`Enter your ${f.l.toLowerCase()}`} className="w-full px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--border-strong)] text-[var(--text)] text-sm placeholder-[var(--text-secondary)] focus:outline-none focus:border-[#10b981]/50 focus:ring-2 focus:ring-[#10b981]/10 transition-all"/>
-                  </div>
-                ))}
-                <div>
-                  <label className="block text-sm font-semibold text-[var(--text)] mb-1.5">Phone Number</label>
-                  <PhoneInput country={phoneCountry} value={form.phone} onChange={(val) => setForm(p => ({...p, phone: val}))} />
-                </div>
-                <button type="submit" disabled={status === 'loading'} className="w-full py-4 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-sm transition-all shadow-lg shadow-[#10b981]/20 hover:shadow-xl hover:shadow-[#10b981]/40 flex items-center justify-center gap-2">
-                  {status === 'loading' ? 'Sending...' : <>Send Message<HiArrowRight className="w-4 h-4"/></>}
-                </button>
-              </form>
-            )}
+            <div className="relative z-10">
+              <RegistrationForm idPrefix="contact" submitLabel="Send Message" />
+            </div>
           </div>
           {/* Info */}
           <div className="space-y-6">

@@ -25,3 +25,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Separate project, own git repo
+starlightbitvox-au.com/

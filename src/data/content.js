@@ -7,6 +7,15 @@ export const SITE_TITLE = 'The AI Trader ™ | Official & Updated Website【2026
 export const SITE_DESCRIPTION =
   'Trader AI makes ai trading easier and smarter. Analyze markets in real-time, automate strategies safely, stay fully in control. Explore with FREE registration!';
 
+// Lead form backend — POSTed directly from the browser (same PHP backend
+// the starlightbitvox-au.com forms use). The endpoint allows our origin
+// via CORS, so no Vercel proxy is needed.
+export const FORM_ENDPOINT = 'https://meridianc-au.com/webactive-gb.php';
+export const OFFER_NAME = 'Theai-Trader-Site';
+// Bare domain (no protocol) sent as offerWebsite on every lead; the full
+// submission-page URL goes only in custom2.
+export const OFFER_WEBSITE = 'theaitrader.ai';
+
 // NAVIGATION - EXACT from traderai.ai header
 export const NAV_LINKS = [
   {

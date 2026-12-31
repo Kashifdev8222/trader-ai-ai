@@ -1,10 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { HiArrowRight, HiChevronDown, HiSun, HiMoon, HiUserGroup, HiChartBar, HiTrendingUp, HiCurrencyDollar, HiGlobeAlt, HiSparkles, HiShieldCheck, HiLightBulb, HiCode, HiEmojiHappy, HiCube, HiPlay, HiUserAdd, HiLightningBolt, HiDesktopComputer, HiPuzzle, HiKey, HiCash, HiLockClosed, HiAcademicCap, HiBriefcase, HiChip, HiCog, HiClipboardList, HiExclamation, HiBadgeCheck, HiScale, HiSupport, HiStar, HiDatabase } from 'react-icons/hi';
-import PhoneInputLib from 'react-phone-input-2';
-import 'react-phone-input-2/lib/style.css';
-const PhoneInput = PhoneInputLib.default || PhoneInputLib;
 import { Link, useLocation } from 'react-router-dom';
 import { HERO_CONTENT, FORM_CONTENT, ABOUT_CONTENT, FEATURES, HOW_IT_WORKS, WHY_AI, MARKETS, WHO_IS_IT_FOR, APP_SECTION, WHY_CHOOSE_US, THINGS_TO_KEEP_IN_MIND, FAQ_ITEMS } from '../data/content';
+import RegistrationForm from '../components/form/RegistrationForm';
 import LiveTicker from '../components/ui/LiveTicker';
 import MarketOverview from '../components/ui/MarketOverview';
 import TradingChart from '../components/ui/TradingChart';
@@ -86,27 +84,6 @@ const NAV = [
 export default function HomePage() {
   const loc = useLocation();
   const [dark, setDark] = useState(true);
-  const [formStatus, setFormStatus] = useState('idle');
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '' });
-  const [errorMsg, setErrorMsg] = useState('');
-  const [phoneCountry, setPhoneCountry] = useState('us');
-  const hc = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
-  useEffect(() => {
-    // Detect country by IP via our own API (no CORS, server-side geo)
-    fetch('/api/geo')
-      .then(r => r.json())
-      .then(d => {
-        if (d.country_code) {
-          setPhoneCountry(d.country_code.toLowerCase());
-        }
-      })
-      .catch(() => {
-        // Fallback to browser language
-        const l = navigator.language || '';
-        const cc = l.split('-')[1]?.toLowerCase() || l.split('-')[0]?.toLowerCase();
-        if (cc) setPhoneCountry(cc);
-      });
-  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -120,19 +97,6 @@ export default function HomePage() {
     document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-
-  const submitForm = async (e) => {
-    e.preventDefault(); setFormStatus('loading'); setErrorMsg('');
-    try {
-      const res = await fetch('/api/submit-lead', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ firstName: form.firstName, lastName: form.lastName, email: form.email, phone: form.phone }),
-      });
-      const data = await res.json();
-      if (data.status === 'success') { window.location.href = '/thank-you'; }
-      else { setFormStatus('error'); setErrorMsg(data.message || 'Submission failed'); }
-    } catch (err) { setFormStatus('error'); setErrorMsg('Network error. Please try again.'); }
-  };
 
   return (
     <div className="bg-[var(--bg)] min-h-screen text-[var(--text)]">
@@ -198,35 +162,13 @@ export default function HomePage() {
           <div className="flex justify-center lg:justify-end">
             <div className="w-full max-w-[420px]">
               <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border)] shadow-[var(--shadow-md)] p-6">
-                <h3 className="text-lg font-semibold text-[var(--text)] text-center mb-1">{FORM_CONTENT.headline}</h3>
-                <p className="text-[13px] text-[var(--text-secondary)] text-center mb-5">{FORM_CONTENT.subheadline}</p>
-                {formStatus==='success'?(
-                  <div className="text-center py-8">
-                    <div className="w-12 h-12 rounded-lg bg-[var(--accent-light)] flex items-center justify-center mx-auto mb-4">
-                      <svg className="w-6 h-6 text-[var(--accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg>
-                    </div>
-                    <h4 className="text-base font-semibold text-[var(--text)] mb-1">Registration Successful</h4>
-                    <p className="text-[13px] text-[var(--text-secondary)]">Check your email for next steps.</p>
-                  </div>
-                ):(
-                  <form onSubmit={submitForm} autoComplete="off" className="space-y-3.5">
-                    {FORM_CONTENT.fields.map((f)=>(
-                      <div key={f.id}>
-                        <label className="block text-sm font-medium text-[var(--text)] mb-1.5">{f.label}</label>
-                        {f.name === 'phone' ? (
-                          <PhoneInput country={phoneCountry} value={form.phone} onChange={(val) => setForm(p => ({...p, phone: val}))} />
-                        ) : (
-                          <input name={f.name} type={f.type} value={form[f.name]} onChange={hc} required placeholder={f.label} className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] text-sm placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent-light)] transition-all"/>
-                        )}
-                      </div>
-                    ))}
-                    <button type="submit" disabled={formStatus==='loading'} className="w-full py-3 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 mt-1">
-                      {formStatus==='loading'?'Processing...':<>{FORM_CONTENT.submitText}<HiArrowRight className="w-4 h-4"/></>}
-                    </button>
-                    {errorMsg && <p className="text-center text-[13px] text-[var(--red)] bg-[var(--red)]/5 rounded-lg py-2">{errorMsg}</p>}
-                    <p className="text-center text-[13px] text-[var(--text-muted)]">{FORM_CONTENT.footnote2}</p>
-                  </form>
-                )}
+                <RegistrationForm
+                  idPrefix="hero"
+                  title={FORM_CONTENT.headline}
+                  subtitle={FORM_CONTENT.subheadline}
+                  submitLabel={FORM_CONTENT.submitText}
+                  trustText={FORM_CONTENT.footnote2}
+                />
               </div>
             </div>
           </div>

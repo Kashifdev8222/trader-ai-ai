@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap');
+@import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -132,10 +132,14 @@ body > div[style*="position"]:has(iframe[src*="replain"]) {
   box-shadow: none !important;
 }
 
-/* ── Phone Input ── */
-.react-tel-input .form-control {
-  width: 100% !important; height: auto !important;
-  padding: 10px 14px 10px 48px !important;
+/* ── Phone Input (intl-tel-input) ── */
+.phone-iti { width: 100%; }
+.phone-iti .iti { width: 100%; display: block; }
+
+.phone-iti .iti__tel-input {
+  width: 100%; height: auto;
+  /* the lib sets padding-left inline, so !important is required */
+  padding: 10px 14px 10px 100px !important;
   border-radius: 8px !important;
   background: var(--bg) !important;
   border: 1px solid var(--border) !important;
@@ -143,25 +147,68 @@ body > div[style*="position"]:has(iframe[src*="replain"]) {
   font-size: 13px !important;
   font-family: inherit !important;
   box-shadow: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.react-tel-input .form-control:focus {
+.phone-iti .iti__tel-input:focus {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 2px var(--accent-light) !important;
 }
-.react-tel-input .form-control::placeholder { color: var(--text-muted) !important; }
-.react-tel-input .flag-dropdown { background: transparent !important; border: none !important; }
-.react-tel-input .selected-flag { background: transparent !important; }
-.react-tel-input .selected-flag:hover,
-.react-tel-input .selected-flag:focus { background: transparent !important; }
-.react-tel-input .country-list {
-  background: var(--bg-elevated) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 8px !important;
-  margin-top: 4px !important;
-  font-family: inherit !important;
+.phone-iti .iti__tel-input::placeholder { color: var(--text-muted) !important; }
+
+.phone-iti .iti__country-container {
+  background: transparent !important;
+  border-right: 1px solid var(--border) !important;
+  border-radius: 8px 0 0 8px;
 }
-.react-tel-input .country-list .country { color: var(--text-secondary) !important; font-size: 13px !important; }
-.react-tel-input .country-list .country:hover { background: var(--bg-overlay) !important; }
-.react-tel-input .country-list .country.highlight {
-  background: var(--accent-light) !important; color: var(--accent) !important;
+.phone-iti .iti__selected-country {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  padding-right: 18px;
+  background: transparent !important;
+}
+/* Stable width so a dial-code swap (IP lookup) does not resize the
+   measured element and retrigger the plugin's read-after-write. */
+.phone-iti .iti__selected-dial-code {
+  min-width: 30px;
+  color: var(--text);
+}
+.phone-iti .iti__arrow {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top-color: var(--text-muted);
+}
+
+.phone-iti .iti__country-selector,
+.phone-iti .iti__dropdown-content {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 8px !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow-lg) !important;
+  /* The library fixes the dropdown card's height at init, so clip it to
+     keep entries scrolling inside the card. */
+  overflow: hidden;
+}
+.phone-iti .iti__country { color: var(--text) !important; font-size: 13px !important; }
+.phone-iti .iti__country .iti__dial-code { color: var(--text-muted) !important; }
+.phone-iti .iti__country.iti__highlight { background: var(--bg-overlay) !important; }
+.phone-iti .iti__country.iti__active { background: var(--accent-light) !important; }
+.phone-iti .iti__search-input {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  height: auto !important;
+  padding: 8px 34px 8px 32px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+}
+.phone-iti .iti__search-input::placeholder { color: var(--text-muted) !important; }
+.phone-iti .iti__search-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--accent-light) !important;
 }
