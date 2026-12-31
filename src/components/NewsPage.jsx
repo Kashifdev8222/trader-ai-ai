@@ -1,21 +1,33 @@
-const API_KEY = process.env.FINANCIAL_MODELING_PREP_KEY || 'zcaP4Xo3p8vK45tdB1CnMuzOfGR0t9pn';
-const BASE = 'https://financialmodelingprep.com/stable/news';
-const PATHS = { crypto: 'crypto-latest', stock: 'stock-latest', forex: 'forex-latest' };
+const KEY = process.env.FINNHUB_KEY || 'd8shhd1r01qq7apvngggd8shhd1r01qq7apvngh0';
+const BASE = 'https://finnhub.io/api/v1/news';
+const CATEGORIES = { crypto: 'crypto', stock: 'stock', forex: 'forex' };
 
 /**
- * Server-rendered news page — fetches from FinancialModelingPrep at
- * request time, so the API key never reaches the browser.
+ * Server-rendered news page — fetches Finnhub market news (crypto /
+ * stock / forex categories, all on the free tier) at request time, so
+ * the API key never reaches the browser.
  */
 export default async function NewsPage({ type = 'crypto' }) {
   const title = type === 'crypto' ? 'Crypto News' : type === 'stock' ? 'Stock News' : 'Forex News';
 
   let news = [];
   try {
-    const res = await fetch(`${BASE}/${PATHS[type] || PATHS.crypto}?page=0&limit=12&apikey=${API_KEY}`, {
+    const res = await fetch(`${BASE}?category=${CATEGORIES[type] || CATEGORIES.crypto}&token=${KEY}`, {
       next: { revalidate: 300 }, // 5-minute ISR
     });
     const data = await res.json();
-    if (Array.isArray(data)) news = data;
+    if (Array.isArray(data)) {
+      news = data.slice(0, 12).map((a) => ({
+        title: a.headline || '',
+        image: a.image || '',
+        site: a.source || '',
+        publisher: a.source || '',
+        url: a.url || '#',
+        text: a.summary || '',
+        symbol: a.related || type.toUpperCase(),
+        publishedDate: a.datetime ? new Date(a.datetime * 1000).toISOString().slice(0, 10) : '',
+      }));
+    }
   } catch (e) {
     news = [];
   }
@@ -41,14 +53,14 @@ export default async function NewsPage({ type = 'crypto' }) {
                 </div>
                 <div className="p-5">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="text-[11px] font-semibold text-[#10b981] uppercase bg-[#10b981]/10 px-2.5 py-1 rounded-lg">{item.symbol || type.toUpperCase()}</span>
+                    <span className="text-[11px] font-semibold text-[#10b981] uppercase bg-[#10b981]/10 px-2.5 py-1 rounded-lg">{item.symbol}</span>
                     <span className="text-[11px] text-[var(--text-muted)]">{item.site}</span>
                   </div>
                   <h3 className="text-[15px] font-bold text-[var(--text)] mb-2 line-clamp-2 group-hover:text-[#10b981] transition-colors">{item.title}</h3>
                   <p className="text-[var(--text-secondary)] text-[13px] leading-relaxed line-clamp-3 mb-4">{item.text}</p>
                   <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] border-t border-[var(--border)] pt-3">
                     <span className="font-medium">{item.publisher}</span>
-                    <span>{item.publishedDate?.split(' ')[0]}</span>
+                    <span>{item.publishedDate}</span>
                   </div>
                 </div>
               </a>

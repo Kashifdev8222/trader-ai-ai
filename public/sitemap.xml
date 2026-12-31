@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://theaitrader.ai/</loc><priority>1.0</priority></url>
-  <url><loc>https://theaitrader.ai/about-us</loc><priority>0.8</priority></url>
-  <url><loc>https://theaitrader.ai/contact-us</loc><priority>0.8</priority></url>
-  <url><loc>https://theaitrader.ai/blog</loc><priority>0.7</priority></url>
-  <url><loc>https://theaitrader.ai/privacy-policy</loc><priority>0.5</priority></url>
-  <url><loc>https://theaitrader.ai/terms-conditions</loc><priority>0.5</priority></url>
-  <url><loc>https://theaitrader.ai/disclaimer</loc><priority>0.5</priority></url>
+  <url><loc>https://theai-trader.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://theai-trader.com/about-us</loc><priority>0.8</priority></url>
+  <url><loc>https://theai-trader.com/contact-us</loc><priority>0.8</priority></url>
+  <url><loc>https://theai-trader.com/blog</loc><priority>0.7</priority></url>
+  <url><loc>https://theai-trader.com/crypto-news</loc><priority>0.7</priority></url>
+  <url><loc>https://theai-trader.com/stock-news</loc><priority>0.7</priority></url>
+  <url><loc>https://theai-trader.com/forex-news</loc><priority>0.7</priority></url>
+  <url><loc>https://theai-trader.com/product/live-chart</loc><priority>0.7</priority></url>
+  <url><loc>https://theai-trader.com/product/ai-chart-analyser</loc><priority>0.7</priority></url>
+  <url><loc>https://theai-trader.com/blog/what-is-ai-trading</loc><priority>0.6</priority></url>
+  <url><loc>https://theai-trader.com/blog/how-to-read-candlestick-charts</loc><priority>0.6</priority></url>
+  <url><loc>https://theai-trader.com/blog/risk-management-for-beginners</loc><priority>0.6</priority></url>
+  <url><loc>https://theai-trader.com/blog/ai-chart-analysis-vs-manual</loc><priority>0.6</priority></url>
+  <url><loc>https://theai-trader.com/blog/crypto-vs-forex-vs-stocks</loc><priority>0.6</priority></url>
+  <url><loc>https://theai-trader.com/blog/common-trading-mistakes</loc><priority>0.6</priority></url>
+  <url><loc>https://theai-trader.com/privacy-policy</loc><priority>0.5</priority></url>
+  <url><loc>https://theai-trader.com/terms-conditions</loc><priority>0.5</priority></url>
+  <url><loc>https://theai-trader.com/disclaimer</loc><priority>0.5</priority></url>
 </urlset>

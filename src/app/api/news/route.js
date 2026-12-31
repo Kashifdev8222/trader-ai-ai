@@ -1,16 +1,16 @@
 import { NextResponse } from 'next/server';
 
-const API_KEY = process.env.FINANCIAL_MODELING_PREP_KEY || 'zcaP4Xo3p8vK45tdB1CnMuzOfGR0t9pn';
-const BASE = 'https://financialmodelingprep.com/stable/news';
+const API_KEY = process.env.FINNHUB_KEY || 'd8shhd1r01qq7apvngggd8shhd1r01qq7apvngh0';
+const BASE = 'https://finnhub.io/api/v1/news';
+const CATEGORIES = { crypto: 'crypto', stock: 'stock', forex: 'forex' };
 
 export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const type = searchParams.get('type') || 'crypto';
-  const paths = { crypto: 'crypto-latest', stock: 'stock-latest', forex: 'forex-latest' };
-  const path = paths[type] || paths.crypto;
+  const category = CATEGORIES[type] || CATEGORIES.crypto;
 
   try {
-    const response = await fetch(`${BASE}/${path}?page=0&limit=12&apikey=${API_KEY}`);
+    const response = await fetch(`${BASE}?category=${category}&token=${API_KEY}`);
     const data = await response.json();
     return NextResponse.json(data, { headers: corsHeaders() });
   } catch (err) {
